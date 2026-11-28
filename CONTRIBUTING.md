@@ -72,9 +72,11 @@ This project uses [`just`](https://github.com/casey/just) as its task runner. Ru
 | `just run-dev-server` | Serves the repository root locally on port 8000 |
 | `just format` | No-op - no formatter is configured for this repo |
 | `just lint` | No-op - no linter is configured for this repo |
+| `just audit` | No-op - the repo has no dependency manifest to audit |
 | `just test` | No-op - no tests are configured for this repo |
-| `just check` | Runs `lint`, `test`, and `build` in sequence |
+| `just check` | Runs `lint`, `audit`, `test`, and `build` in sequence |
 | `just update` | Re-installs the `catppuccin-whiskers` CLI |
+| `just refresh` | Runs `install`, `update`, `format`, then `check` |
 
 1. Fork this repository and clone your fork locally
 2. Create a branch following the naming convention described in [Branches](#branches)
