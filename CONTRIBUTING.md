@@ -70,13 +70,10 @@ This project uses [`just`](https://github.com/casey/just) as its task runner. Ru
 | `just build` | Regenerates the palette source from `templates/palette.tera` using `whiskers` |
 | `just build-awoo-css` | Regenerates `src/css/awoo.min.css` from `src/css/awoo-local.min.css`, prepending the Google Fonts `@import` |
 | `just run-dev-server` | Serves the repository root locally on port 8000 |
-| `just format` | No-op - no formatter is configured for this repo |
-| `just lint` | No-op - no linter is configured for this repo |
 | `just audit` | Scans the git history for leaked secrets with betterleaks - the repo has no dependency manifest to audit |
-| `just test` | No-op - no tests are configured for this repo |
-| `just check` | Runs `lint`, `audit`, `test`, and `build` in sequence |
+| `just check` | Runs `audit`, then `build` |
 | `just update` | Re-installs the `catppuccin-whiskers` CLI |
-| `just refresh` | Runs `install`, `update`, `format`, then `check` |
+| `just refresh` | Runs `install`, `update`, then `check` |
 
 1. Fork this repository and clone your fork locally
 2. Create a branch following the naming convention described in [Branches](#branches)
