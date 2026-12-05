@@ -1,8 +1,11 @@
 default:
     @just --list
 
-audit:
+audit: audit-leaks
     @echo "no dependencies to audit"
+
+audit-leaks:
+    betterleaks git . --no-banner --redact
 
 build:
     whiskers templates/palette.tera
