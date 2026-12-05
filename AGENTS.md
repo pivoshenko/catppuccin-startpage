@@ -15,7 +15,7 @@ A static, dependency-free browser startpage themed with the [Catppuccin](https:/
 
 ## Commands
 
-`just --list` for the full set, and `CONTRIBUTING.md` for the day-to-day table. `just format` / `just lint` / `just audit` / `just test` are deliberate no-ops - there is no formatter, linter, dependency manifest, or test suite - so `just check` effectively only runs `build`. There is no CI either: no GitHub Actions workflows exist, so verifying a behavioral change means loading the page in a browser via `just run-dev-server`.
+`just --list` for the full set, and `CONTRIBUTING.md` for the day-to-day table. `just format` / `just lint` / `just test` are deliberate no-ops - there is no formatter, linter, or test suite - and with no dependency manifest `just audit` only scans the git history for leaked secrets (betterleaks), so `just check` effectively runs that scan and `build`. There is no CI either: no GitHub Actions workflows exist, so verifying a behavioral change means loading the page in a browser via `just run-dev-server`.
 
 ## Architecture
 
