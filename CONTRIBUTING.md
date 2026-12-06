@@ -14,7 +14,7 @@
 
 Thank you for taking the time to contribute.
 
-These guidelines are intended to make contributions consistent and easy to review across repositories. They are guidance, not hard instructions, and maintainers may adapt them when needed.
+These guidelines keep contributions consistent and easy to review across repositories. Maintainers may adapt them when needed.
 
 ## Reporting Bugs
 
@@ -59,7 +59,7 @@ Concrete examples, API sketches, UI mockups, or references are helpful when rele
 
 ### Local Development
 
-This is a dependency-free, static Catppuccin-themed startpage built from vanilla JS Web Components, so contributing needs only `just`, Python 3 to serve the page locally, and Rust/Cargo to install `whiskers` for regenerating the palette.
+This is a static, dependency-free Catppuccin startpage built from vanilla JavaScript Web Components. Contributing needs only `just`, Python 3 to serve the page locally, and Rust/Cargo to install `whiskers` for regenerating the palette.
 
 This project uses [`just`](https://github.com/casey/just) as its task runner. Run `just --list` for the full set; these are the ones you need day to day:
 
@@ -100,7 +100,7 @@ docs/update-sync-flow-diagram
 refactor/mcps-schema-alignment
 ```
 
-A branch covering multiple unrelated changes should be split. One concern per branch makes review and bisect much easier.
+A branch covering multiple unrelated changes should be split. One concern per branch makes review and bisect easier.
 
 ### Commits
 
@@ -117,7 +117,7 @@ This project follows [Conventional Commits](https://www.conventionalcommits.org/
 ```
 
 - **type** - one of the prefixes from the table below
-- **scope** - the module, command, or area being changed (e.g. `sync`, `mcps`, `github`, `landing`, `config`); omit when the change is truly cross-cutting
+- **scope** - the module, command, or area being changed (e.g. `sync`, `mcps`, `github`, `landing`, `config`); omit when the change is cross-cutting
 - **subject** - imperative mood, lowercase, no trailing period, 72 characters or fewer
 - **body** - optional; use it to explain *why*, not *what*; wrap at 72 characters
 

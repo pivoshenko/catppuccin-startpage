@@ -82,13 +82,13 @@ A minimalistic and customisable startpage that uses the [**Catppuccin palettes**
 
 You can use different add-ons or extensions for this.
 
-- If you use Firefox-based browsers: [Custom New Tab Page](https://addons.mozilla.org/en-US/firefox/addon/custom-new-tab-page/?src=search) and make sure to enable "Force links to open in the top frame (experimental)" in the extension's preferences page
+- If you use Firefox-based browsers: [Custom New Tab Page](https://addons.mozilla.org/en-US/firefox/addon/custom-new-tab-page/?src=search) and enable "Force links to open in the top frame (experimental)" in the extension's preferences page
 - If you use Chromium-based browsers (Brave / Chrome): [Custom New Tab URL](https://chrome.google.com/webstore/detail/custom-new-tab-url/mmjbdbjnoablegbkcklggeknkfcjkjia)
 
 ## 🛠️ Development
 
 For local viewing, run `python3 -m http.server 8000` from the repository root and open `http://localhost:8000`.
-To regenerate the palette CSS, run `just build` (requires [`whiskers`](https://github.com/catppuccin/whiskers)).
+To regenerate the palette (`src/common/palette.js`), run `just build` (requires [`whiskers`](https://github.com/catppuccin/whiskers)).
 
 ### 🔎 Search
 
@@ -96,7 +96,7 @@ To regenerate the palette CSS, run `just build` (requires [`whiskers`](https://g
   <img src="assets/preview.searchbar.png"/>
 </p>
 
-The search dialogue is wired to the search engines defined in the configuration. Press `s` to open it, then type a query, or a URL to jump straight there.
+The search dialogue uses the search engines defined in the configuration. Press `s` to open it, then type a query, or a URL to jump straight there.
 
 To pick an engine, prefix the query with its `!<id>`. The engines defined by default are:
 
@@ -123,7 +123,7 @@ The clock component supports:
 
 The `format` string uses strftime-like tokens (`k`, `i`, `p`, `h`, `H`). See [`src/common/strftime.js`](src/common/strftime.js) for the full reference.
 
-You can configure the clock format and add additional time zones in your `userconfig.js`:
+You can configure the clock format and add time zones in your `userconfig.js`:
 
 ```javascript
 clock: {
