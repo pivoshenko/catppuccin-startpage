@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-## Generated files - never hand-edit
+## Generated Files - Never Hand-Edit
 
 Both of these are build output, and edits to them are lost on the next build:
 
@@ -19,7 +19,7 @@ A static, dependency-free browser startpage themed with the [Catppuccin](https:/
 
 ## Architecture
 
-### Load order matters
+### Load Order Matters
 
 `index.html` loads scripts in a strict sequence, and everything downstream depends on globals defined upstream. Adding a new file means inserting it at the right point:
 
@@ -32,12 +32,12 @@ A static, dependency-free browser startpage themed with the [Catppuccin](https:/
 
 `CONFIG` is a true global that every component reads directly at construction and render time. It must exist before any component class is registered.
 
-### Component model
+### Component Model
 
 `src/common/component.js` defines `Component extends HTMLElement`, the base class for every registered component (`Links` and `Category` in `tabs.component.js` also extend it but are never registered or instantiated - they are static helper namespaces). Key mechanics:
 
-- each component attaches an **open shadow root**, so all component CSS is written inline as a template string in `style()` and interpolates `CONFIG.palette.*` values directly, so most colors are baked in at render time. Two theme CSS variables do exist alongside that: `userconfig.js` sets `--bg` and `--accent` on `:root`, `src/css/style.css` consumes `--bg`, and `tabs` / `statusbar` inherit `--accent` into their shadow roots as the default `--flavour`
-- subclasses override `style()`, `template()`, and `imports()`; `render()` concatenates them into `shadow.innerHTML`
+- Each component attaches an **open shadow root**, so all component CSS is written inline as a template string in `style()` and interpolates `CONFIG.palette.*` values directly, so most colors are baked in at render time. Two theme CSS variables do exist alongside that: `userconfig.js` sets `--bg` and `--accent` on `:root`, `src/css/style.css` consumes `--bg`, and `tabs` / `statusbar` inherit `--accent` into their shadow roots as the default `--flavour`
+- Subclasses override `style()`, `template()`, and `imports()`; `render()` concatenates them into `shadow.innerHTML`
 - `imports()` returns `<link>` tags obtained from `this.getResource(category, name)`. `getResource` consults `Component.localOverrides` and swaps in the local-font variant when `CONFIG.localFonts` is true, which is how the "no Google Fonts CDN" mode works
 - `this.refs` is a Proxy over a plain selector map: declare `refs = { input: '#search input' }` and then read `this.refs.input` to get the live shadow-DOM element, or assign to it to set `innerHTML`
 - `render()` registers the instance in the global `RenderedComponents` map keyed by tag name; `Actions.activate(name)` looks the instance up there and calls its `activate()`. This is the entire inter-component messaging layer, and it is what keybindings dispatch through
@@ -60,19 +60,19 @@ The constructor returns a `Proxy`, so any assignment to a `CONFIG` property re-p
 
 One known trap, so it is not mistaken for something a change broke: `localIcons` appears in `userconfig.example.js` and the README but is read nowhere in the source.
 
-### Theme switching
+### Theme Switching
 
 `initThemeSystem(light, dark)` in `src/common/theme.js` reads `prefers-color-scheme`, returns the matching palette object, and installs a `change` listener that reloads the page on system theme switches - because component styles are baked in at render time, a reload is the switching mechanism.
 
-### Fonts and icons
+### Fonts and Icons
 
 Two parallel sets of stylesheets exist throughout: CDN variants and `-local` variants. `CONFIG.localFonts` selects between them in two places that must stay in sync - the inline loader in `index.html` and `Component.localOverrides`.
 
-### Date formatting
+### Date Formatting
 
 `src/common/strftime.js` extends `Date.prototype` with a percent-less `strftime` and adds `Date.createWithTimezone(ianaName)`. The clock format tokens used in configs (`k`, `i`, `p`, `h`, `H`, `K`) are defined in the `formats` map there, not in the clock component.
 
 ## Conventions
 
-- comments use British spellings ("colour", "initialise", "customisable") throughout the source; match it
+- Comments use British spellings ("colour", "initialise", "customisable") throughout the source; match it
 - `CONTRIBUTING.md` carries the commit, branch, and pull request conventions
