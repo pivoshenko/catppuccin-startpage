@@ -22,7 +22,7 @@
 
 <p align="center">
   <a href="https://stand-with-ukraine.pp.ua">
-    <img alt="StandWithUkraine" src="https://img.shields.io/badge/Support-Ukraine-FFC93C?style=for-the-badge&logoColor=cad3f5&labelColor=07689F">
+    <img alt="StandWithUkraine" src="https://img.shields.io/badge/Support-Ukraine-ffc93c?style=for-the-badge&logoColor=cad3f5&labelColor=07689f">
   </a>
 </p>
 
