@@ -7,14 +7,13 @@
     - [How to Submit an Enhancement](#how-to-submit-an-enhancement)
   - [Code Contributions](#code-contributions)
     - [Local Development](#local-development)
-    - [CI/CD](#cicd)
     - [Branches](#branches)
     - [Commits](#commits)
     - [Pull Requests](#pull-requests)
 
 Thank you for taking the time to contribute.
 
-These guidelines keep contributions consistent and easy to review across repositories. Maintainers may adapt them when needed.
+These guidelines are intended to make contributions consistent and easy to review across repositories. They are guidance, not hard instructions, and maintainers may adapt them when needed.
 
 ## Reporting Bugs
 
@@ -35,8 +34,7 @@ Open a bug report and provide the following:
 - Relevant environment details (for example OS, runtime, browser, framework versions)
 - Logs, stack traces, screenshots, or recordings when useful
 
-If the issue is intermittent, describe how often it happens and known triggers.
-If the issue appeared after a change, mention the last known working version or commit if available.
+If the issue is intermittent, describe how often it happens and known triggers. If the issue appeared after a change, mention the last known working version or commit if available.
 
 ## Suggesting Enhancements
 
@@ -59,13 +57,13 @@ Concrete examples, API sketches, UI mockups, or references are helpful when rele
 
 ### Local Development
 
-This is a static, dependency-free Catppuccin startpage built from vanilla JavaScript Web Components. Contributing needs only `just`, Python 3 to serve the page locally, and Rust/Cargo to install `whiskers` for regenerating the palette.
+This project needs Python 3 to serve the page locally, [betterleaks](https://github.com/betterleaks/betterleaks) for the secret scan that `just check` runs, and Rust/Cargo to install [`whiskers`](https://github.com/catppuccin/whiskers) for regenerating the palette.
 
 This project uses [`just`](https://github.com/casey/just) as its task runner. Run `just --list` for the full set; these are the ones you need day to day:
 
 | Command | What it does |
 | --- | --- |
-| `just` | Lists every available recipe (the default target) |
+| `just default` | Lists every available recipe (runs on a bare `just`) |
 | `just install` | Installs the `catppuccin-whiskers` CLI |
 | `just build` | Regenerates the palette source from `templates/palette.tera` using `whiskers` |
 | `just build-awoo-css` | Regenerates `src/css/awoo.min.css` from `src/css/awoo-local.min.css`, prepending the Google Fonts `@import` |
@@ -75,32 +73,29 @@ This project uses [`just`](https://github.com/casey/just) as its task runner. Ru
 | `just update` | Re-installs the `catppuccin-whiskers` CLI |
 | `just refresh` | Runs `install`, `update`, then `check` |
 
-1. Fork this repository and clone your fork locally
-2. Create a branch following the naming convention described in [Branches](#branches)
-3. Run `just check` to verify your changes before opening a pull request
+1. Fork the repository and clone your fork locally
+2. Create a branch using the naming pattern described below
+3. Copy `userconfig.example.js` to `userconfig.js`, run `just install`, make your changes, then run `just check` before opening a pull request
 
 > [!IMPORTANT]
 > Behavioral code changes should include or update tests.
 
-### CI/CD
-
-This repository has no GitHub Actions workflows; run the checks above locally before opening a pull request.
+There are no GitHub Actions workflows, so `just check` locally is the whole gate.
 
 ### Branches
 
-Branch names follow the pattern `<type>/<short-description>` using the same type prefixes as commits.
-The description should be lowercase kebab-case, brief, and specific enough to identify the change at a glance.
+Branch names follow the pattern `<type>/<short-description>` using the same type prefixes as commits. The description should be lowercase kebab-case, brief, and specific enough to identify the change at a glance.
 
 Examples:
 
 ```
-feat/github-token-refresh
-fix/private-repo-archive-auth
-docs/update-sync-flow-diagram
-refactor/mcps-schema-alignment
+feat/clock-timezone-labels
+fix/statusbar-active-tab-indicator
+docs/update-userconfig-example
+refactor/tabs-category-markup
 ```
 
-A branch covering multiple unrelated changes should be split. One concern per branch makes review and bisect easier.
+A branch covering multiple unrelated changes should be split. One concern per branch makes review and bisect much easier.
 
 ### Commits
 
@@ -117,7 +112,7 @@ This project follows [Conventional Commits](https://www.conventionalcommits.org/
 ```
 
 - **type** - one of the prefixes from the table below
-- **scope** - the module, command, or area being changed (e.g. `sync`, `mcps`, `github`, `landing`, `config`); omit when the change is cross-cutting
+- **scope** - the module, command, or area being changed (e.g. `tabs`, `statusbar`, `config`, `clock`, `just`); omit when the change is truly cross-cutting
 - **subject** - imperative mood, lowercase, no trailing period, 72 characters or fewer
 - **body** - optional; use it to explain *why*, not *what*; wrap at 72 characters
 
@@ -132,7 +127,7 @@ This project follows [Conventional Commits](https://www.conventionalcommits.org/
 | `test`     | Adding, updating, or fixing tests without changing production code                                      |
 | `chore`    | Maintenance tasks that don't affect source code or tests (dependency bumps, config tweaks, .gitignore)  |
 | `ci`       | Changes to CI/CD configuration and scripts (GitHub Actions, workflows, pipelines)                       |
-| `build`    | Changes to the build system or external dependencies (Cargo.toml, build scripts, Makefile)              |
+| `build`    | Changes to the build system or external dependencies (manifests, build scripts, justfile)               |
 | `perf`     | A code change that improves performance without altering functionality                                  |
 | `style`    | Formatting-only changes (whitespace, semicolons, linting) with no logic changes                         |
 | `design`   | Changes to visual or UI design assets and layout                                                        |
@@ -141,10 +136,10 @@ This project follows [Conventional Commits](https://www.conventionalcommits.org/
 **Examples**
 
 ```
-feat(sync): support skills source sub-directory selection
-fix(github): url-encode git refs in API tarball endpoint
-refactor(mcps): align mcps[] schema with skills[]
-docs(config): document browser URL auto-rewriting for --config
+feat(clock): add a timezone label next to each clock
+fix(statusbar): keep the active tab indicator in sync on reload
+refactor(tabs): extract category rendering into a helper
+build(just): regenerate the palette as part of check
 ```
 
 ### Pull Requests
