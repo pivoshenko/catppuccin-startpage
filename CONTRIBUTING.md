@@ -61,17 +61,17 @@ This project needs Python 3 to serve the page locally, [betterleaks](https://git
 
 This project uses [`just`](https://github.com/casey/just) as its task runner. Run `just --list` for the full set; these are the ones you need day to day:
 
-| Command | What it does |
-| --- | --- |
-| `just default` | Lists every available recipe (runs on a bare `just`) |
-| `just install` | Installs the `catppuccin-whiskers` CLI |
-| `just build` | Regenerates the palette source from `templates/palette.tera` using `whiskers` |
+| Command               | What it does                                                                                                |
+| --------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `just default`        | Lists every available recipe (runs on a bare `just`)                                                        |
+| `just install`        | Installs the `catppuccin-whiskers` CLI                                                                      |
+| `just build`          | Regenerates the palette source from `templates/palette.tera` using `whiskers`                               |
 | `just build-awoo-css` | Regenerates `src/css/awoo.min.css` from `src/css/awoo-local.min.css`, prepending the Google Fonts `@import` |
-| `just run-dev-server` | Serves the repository root locally on port 8000 |
-| `just audit` | Scans the git history for leaked secrets with betterleaks - the repo has no dependency manifest to audit |
-| `just check` | Runs `audit`, then `build` |
-| `just update` | Re-installs the `catppuccin-whiskers` CLI |
-| `just refresh` | Runs `install`, `update`, then `check` |
+| `just run-dev-server` | Serves the repository root locally on port 8000                                                             |
+| `just audit`          | Scans the git history for leaked secrets with betterleaks - the repo has no dependency manifest to audit    |
+| `just check`          | Runs `audit`, then `build`                                                                                  |
+| `just update`         | Re-installs the `catppuccin-whiskers` CLI                                                                   |
+| `just refresh`        | Runs `install`, `update`, then `check`                                                                      |
 
 1. Fork the repository and clone your fork locally
 2. Create a branch using the naming pattern described below
@@ -114,7 +114,7 @@ This project follows [Conventional Commits](https://www.conventionalcommits.org/
 - **type** - one of the prefixes from the table below
 - **scope** - the module, command, or area being changed (e.g. `tabs`, `statusbar`, `config`, `clock`, `just`); omit when the change is truly cross-cutting
 - **subject** - imperative mood, lowercase, no trailing period, 72 characters or fewer
-- **body** - optional; use it to explain *why*, not *what*; wrap at 72 characters
+- **body** - optional; use it to explain _why_, not _what_; wrap at 72 characters
 
 **Type prefixes**
 
