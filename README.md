@@ -6,8 +6,24 @@
 </h3>
 
 <p align="center">
-  <a href="https://github.com/pivoshenko/catppuccin-startpage/blob/main/LICENSE"><img alt="License" src="https://img.shields.io/badge/License-MIT-0a6847?style=flat-square&logo=opensourceinitiative&logoColor=white"></a>
-  <a href="https://stand-with-ukraine.pp.ua"><img alt="Stand with Ukraine" src="https://img.shields.io/badge/Stand_With-Ukraine-ffd700?style=flat-square&labelColor=0057b7"></a>
+  <a href="https://github.com/pivoshenko/catppuccin-startpage/stargazers">
+    <img src="https://img.shields.io/github/stars/pivoshenko/catppuccin-startpage?style=for-the-badge&logo=starship&color=c6a0f6&logoColor=cad3f5&labelColor=302d41">
+  </a>
+  <a href="https://github.com/pivoshenko/catppuccin-startpage/issues">
+    <img src="https://img.shields.io/github/issues/pivoshenko/catppuccin-startpage?style=for-the-badge&logo=gitbook&color=ed8796&logoColor=cad3f5&labelColor=302d41">
+  </a>
+  <a href="https://github.com/pivoshenko/catppuccin-startpage/contributors">
+    <img src="https://img.shields.io/github/contributors/pivoshenko/catppuccin-startpage?style=for-the-badge&logo=github&color=a6da95&logoColor=cad3f5&labelColor=302d41">
+  </a>
+  <a href="https://github.com/pivoshenko/catppuccin-startpage">
+      <img src="https://img.shields.io/github/repo-size/pivoshenko/catppuccin-startpage?style=for-the-badge&logo=hackthebox&color=8aadf4&logoColor=cad3f5&labelColor=302d41">
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://stand-with-ukraine.pp.ua">
+    <img alt="StandWithUkraine" src="https://img.shields.io/badge/Support-Ukraine-ffc93c?style=for-the-badge&logoColor=cad3f5&labelColor=07689f">
+  </a>
 </p>
 
 <p align="center">
