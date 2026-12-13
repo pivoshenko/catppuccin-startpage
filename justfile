@@ -18,10 +18,10 @@ build-awoo-css:
     tail -n +2 src/css/awoo-local.min.css >> src/css/awoo.min.css
 
 install:
-    cargo install catppuccin-whiskers
+    command -v whiskers >/dev/null || cargo install catppuccin-whiskers --locked
 
 run-dev-server:
     python3 -m http.server 8000
 
 update:
-    cargo install catppuccin-whiskers
+    cargo install catppuccin-whiskers --locked

@@ -64,13 +64,13 @@ This project uses [`just`](https://github.com/casey/just) as its task runner. Ru
 | Command               | What it does                                                                                                |
 | --------------------- | ----------------------------------------------------------------------------------------------------------- |
 | `just default`        | Lists every available recipe (runs on a bare `just`)                                                        |
-| `just install`        | Installs the `catppuccin-whiskers` CLI                                                                      |
+| `just install`        | Installs the `catppuccin-whiskers` CLI if it is missing                                                     |
 | `just build`          | Regenerates the palette source from `templates/palette.tera` using `whiskers`                               |
 | `just build-awoo-css` | Regenerates `src/css/awoo.min.css` from `src/css/awoo-local.min.css`, prepending the Google Fonts `@import` |
 | `just run-dev-server` | Serves the repository root locally on port 8000                                                             |
 | `just audit`          | Scans the git history for leaked secrets with betterleaks - the repo has no dependency manifest to audit    |
 | `just check`          | Runs `audit`, then `build`                                                                                  |
-| `just update`         | Re-installs the `catppuccin-whiskers` CLI                                                                   |
+| `just update`         | Upgrades the `catppuccin-whiskers` CLI to the latest release                                                |
 | `just refresh`        | Runs `install`, `update`, then `check`                                                                      |
 
 1. Fork the repository and clone your fork locally
